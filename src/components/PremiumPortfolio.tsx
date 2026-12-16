@@ -327,6 +327,26 @@ function Achievements() {
       <li><b>1,000+ attendees</b>I coordinated more than 50 volunteers to run a technical festival.</li>
       <li><b>Four years as class representative</b>I represented 120+ engineering students and brought department issues to faculty.</li>
     </ul>
+    <div className="portfolio-photos">
+      <h3>From campus and beyond</h3>
+      <div className="portfolio-photo-grid">
+        <figure className="portfolio-photo-group">
+          <img src="/photos/intake/candid-2.jpg" alt="A large group posing together in an auditorium" loading="lazy" decoding="async" />
+          <figcaption>Group photo</figcaption>
+        </figure>
+        <figure>
+          <img src="/photos/intake/candid-3.jpg" alt="Harith speaking into a microphone while holding the Fashion Boardroom event programme" loading="lazy" decoding="async" />
+          <figcaption>Speaking at Fashion Boardroom</figcaption>
+        </figure>
+        <figure>
+          <img src="/photos/intake/candid-4.jpg" alt="Harith and the Fashion Boardroom team onstage with a participation certificate" loading="lazy" decoding="async" />
+          <figcaption>With the Fashion Boardroom team</figcaption>
+        </figure>
+        <figure className="portfolio-photo-portrait">
+          <img src="/photos/intake/candid-1.jpg" alt="Harith standing beside another person for a portrait" width="486" height="908" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </div>
   </section>
 }
 
@@ -364,6 +384,10 @@ function About() {
           </a>
         </div>
       </div>
+      <figure className="portfolio-stage-photo">
+        <img src="/photos/intake/candid-5.jpg" alt="Harith speaking onstage at Masters’ Union" loading="lazy" decoding="async" />
+        <figcaption>Speaking at Masters’ Union</figcaption>
+      </figure>
       <FieldNotes />
       <div className="bookshelf">
         <div className="shelf-heading">
