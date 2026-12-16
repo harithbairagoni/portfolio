@@ -1,0 +1,68 @@
+.story-art.experience-film {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  background: #15271c;
+  color: #ffefd2;
+}
+.story-art.film-land { background: #243031; }
+.story-art.film-research { background: #c7d1be; color: #293d32; }
+.film-screen {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.film-crop {
+  position: relative;
+  width: min(100%, 152cqh);
+  aspect-ratio: 1.52;
+  overflow: hidden;
+}
+.film-camera, .film-frame { position: absolute; inset: 0; }
+.film-frame { pointer-events: none; }
+/* Keep the lower-right edge outside the film frame at every camera position. */
+.film-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.1);
+  transform-origin: top left;
+}
+.film-caption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 3px 12px 3px 16px;
+  border-top: 1px solid currentColor;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.film-caption button {
+  border: 0;
+  border-radius: 5px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  padding: 7px 6px;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.film-caption button:focus-visible { outline: 2px solid #b47d42; outline-offset: -2px; }
+.film-caption button:hover { background: #91846433; }
+.experience-visual { min-width: 0; }
+.film-caption-ethanol { border-color: #e3c48945; }
+.film-caption-land, .film-caption-research { border-color: #60725545; }
+@media (max-width: 540px) {
+  .story-art.experience-film { height: clamp(220px, 36svh, 300px); }
+  .film-caption { padding-inline: 8px; gap: 4px; }
+}
