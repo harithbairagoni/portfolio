@@ -219,7 +219,8 @@ export function Studio({ tidy, cold }: { tidy: ReactNode; cold: ReactNode }) {
   const active = scene === "work";
   const fogHost = useRef<HTMLDivElement>(null);
   const showFog = !reduced && (scene === "intro" || scene === "impact");
-  const fogOpacity = useTransform(p, [0, 0.2, 0.33], [0.62, 0.5, 0]);
+  // Keep the motion concentrated in the background so the portrait stays crisp.
+  const fogOpacity = useTransform(p, [0, 0.2, 0.33], [0.1, 0.06, 0]);
 
   useEffect(() => {
     const host = fogHost.current;

@@ -70,7 +70,7 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  mask-image: linear-gradient(110deg, #0005, #000 68%);
+  mask-image: linear-gradient(110deg, #0002, #000 68%);
 }
 .studio-fog canvas {
   animation: fog-arrival 1.2s ease-out both;
