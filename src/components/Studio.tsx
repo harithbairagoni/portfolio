@@ -217,6 +217,29 @@ export function Studio({ tidy, cold }: { tidy: ReactNode; cold: ReactNode }) {
     ),
   );
   const active = scene === "work";
+  const fogHost = useRef<HTMLDivElement>(null);
+  const showFog = !reduced && (scene === "intro" || scene === "impact");
+  const fogOpacity = useTransform(p, [0, 0.2, 0.33], [0.62, 0.5, 0]);
+
+  useEffect(() => {
+    const host = fogHost.current;
+    if (!showFog || !host || !window.WebGL2RenderingContext) return;
+    let cancelled = false;
+    let dispose: (() => void) | undefined;
+    import("./studioFog")
+      .then(({ mountFog }) => {
+        if (!cancelled) dispose = mountFog(host);
+      })
+      .catch(() => {
+        // Keep the daylight gradient when the effect or WebGL is unavailable.
+        if (!cancelled) host.replaceChildren();
+      });
+    return () => {
+      cancelled = true;
+      dispose?.();
+    };
+  }, [showFog]);
+
   const fade = useTransform(p, [0, 0.02, 0.13, 1], [1, 1, 0, 0]);
   const rise = useTransform(p, [0, 0.3], ["0%", "-25%"]);
   const turn = useTransform(p, [0, 0.28, 0.39, 0.46], [163, 145, 7, 0]);
@@ -275,6 +298,12 @@ export function Studio({ tidy, cold }: { tidy: ReactNode; cold: ReactNode }) {
     >
       <div id="work" />
       <div className="studio-stage" data-scene={scene}>
+        <motion.div
+          ref={fogHost}
+          className="studio-fog"
+          aria-hidden="true"
+          style={{ opacity: fogOpacity }}
+        />
         <div className="studio-bridge" aria-hidden="true">
           The map started with a problem I saw at LandSafe.
         </div>
