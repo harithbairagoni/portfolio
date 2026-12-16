@@ -23,33 +23,88 @@ import portfolio from "../../portfolio.json";
 const projects = [
   {
     name: "LandSafe",
-    role: "Co-founder",
-    category: "Property verification",
-    copy: "A deed and a field survey disagree. Switch between the two boundaries to see what we flag for review.",
-    link: "#landsafe",
-    action: "See the process",
+    role: "Intelligence Map · Prototype",
+    category: "Simulated property records",
+    copy: "I built a map that compares parcel boundaries and turns the findings into a printable report for buyers.",
+    link: "https://github.com/harithbairagoni/landsafe-intelligence-map",
+    action: "View code",
+  },
+  {
+    name: "STATS",
+    role: "Independent developer",
+    category: "macOS · Released beta",
+    copy: "I built a menu bar utility to check Mac performance and AI usage limits without interrupting my work.",
+    link: "https://stats-for-mac.vercel.app",
+    action: "Visit STATS",
+  },
+  {
+    name: "SheetGPT",
+    role: "Independent developer",
+    category: "AI spreadsheet automation",
+    copy: "I integrated Gemini so users can describe how to clean a CSV column or classify customer feedback.",
+    link: "https://github.com/harithbairagoni/SheetGPT",
+    action: "View code",
   },
   {
     name: "ColdConnect",
     role: "Solo builder",
-    category: "Networking",
-    copy: "I kept losing the thread after introductions. Now I plan what to ask and when to follow up, all in one place.",
+    category: "Interactive example",
+    copy: "I built ColdConnect to remember where each conversation ended and plan my next question or follow-up.",
+    link: "https://github.com/harithbairagoni/coldconnect",
+    action: "View code",
   },
   {
     name: "TidyRow",
     role: "Solo builder",
-    category: "Data tools",
-    copy: "A sales sheet arrives with duplicate leads and inconsistent entries. Try cleaning the sample before it goes into a CRM.",
-  },
-  {
-    name: "STATS",
-    role: "Developer",
-    category: "macOS utility",
-    copy: "I wanted to see what was slowing down my Mac without leaving my work. STATS puts the answer in the menu bar.",
-    link: "https://stats-for-mac.vercel.app",
-    action: "Visit STATS",
+    category: "Interactive example",
+    copy: "I built a tool to prepare sales data for HubSpot and Salesforce. Try cleaning a sample contact list.",
   },
 ];
+
+const impact = [
+  ["₹4 lakh", "Early revenue at LandSafe", "#landsafe"],
+  ["40%", "Less time per verification", "#landsafe"],
+  ["₹152 Cr", "Ethanol project coordinated", "#ethanol"],
+  ["15", "Constituencies researched", "#political-analysis"],
+];
+
+function SheetExample() {
+  const [classified, setClassified] = useState(false);
+  const feedback = [
+    ["My order arrived a week late.", "Negative"],
+    ["The exchange was easy.", "Positive"],
+    ["I ordered the blue version.", "Neutral"],
+  ];
+  return (
+    <div className="sheet-example">
+      <small>SheetGPT · Sample output</small>
+      <h3>What did customers think?</h3>
+      <p>“Label each comment as positive, negative or neutral.”</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Feedback</th>
+            <th>Sentiment</th>
+          </tr>
+        </thead>
+        <tbody>
+          {feedback.map(([text, label]) => (
+            <tr key={text}>
+              <td>{text}</td>
+              <td>{classified ? label : "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <button
+        aria-pressed={classified}
+        onClick={() => setClassified(!classified)}
+      >
+        {classified ? "Reset sample" : "Show sample labels"}
+      </button>
+    </div>
+  );
+}
 
 function Clock() {
   const [time, setTime] = useState(new Date());
@@ -87,12 +142,12 @@ function Pass() {
             PASS
           </b>
           <RotateCw size={15} />
-          <strong>CO-FOUNDER &amp; OPERATOR</strong>
+          <strong>CO-FOUNDER · 3 YEARS</strong>
           <img src="/photos/harith-cutout.webp" alt="" />
           <span>Harith Bairagoni</span>
           <small>Mechanical Engineering</small>
-          <small>Strategy, Products &amp; Execution</small>
-          <i>ALL AREAS</i>
+          <small>Masters’ Union · Gurugram</small>
+          <i>FOUNDER’S OFFICE</i>
         </button>
         <div className="pass-face pass-back" inert={!back}>
           <button onClick={() => setBack(false)} aria-label="Flip pass back">
@@ -104,8 +159,11 @@ function Pass() {
             TALK
           </b>
           <a href={"mailto:" + portfolio.contact.email}>Email Harith ↗</a>
-          <a href="/resume.html">View résumé ↗</a>
-          <a href="/resume/harith-focos-ats.pdf" download>
+          <a href={portfolio.contact.linkedin}>LinkedIn ↗</a>
+          <a
+            href={portfolio.contact.resume_url}
+            download="Harith-Bairagoni.pdf"
+          >
             Download PDF ↓
           </a>
         </div>
@@ -148,20 +206,28 @@ export function Studio({ tidy, cold }: { tidy: ReactNode; cold: ReactNode }) {
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const [scene, setScene] = useState("intro");
   useMotionValueEvent(p, "change", (v) =>
-    setScene(v < 0.32 ? "intro" : v < 0.79 || reduced ? "work" : "exit"),
+    setScene(
+      v < 0.13
+        ? "intro"
+        : v < 0.33
+          ? "impact"
+          : v < 0.79 || reduced
+            ? "work"
+            : "exit",
+    ),
   );
   const active = scene === "work";
-  const fade = useTransform(p, [0, 0.09, 0.27, 1], [1, 1, 0, 0]);
+  const fade = useTransform(p, [0, 0.02, 0.13, 1], [1, 1, 0, 0]);
   const rise = useTransform(p, [0, 0.3], ["0%", "-25%"]);
-  const turn = useTransform(p, [0, 0.1, 0.31, 0.39], [163, 145, 7, 0]);
-  const lift = useTransform(p, [0, 0.39], [1, 0]);
-  const shift = useTransform(p, [0, 0.39], ["1.5vw", "0vw"]);
+  const turn = useTransform(p, [0, 0.28, 0.39, 0.46], [163, 145, 7, 0]);
+  const lift = useTransform(p, [0.28, 0.46], [1, 0]);
+  const shift = useTransform(p, [0.28, 0.46], ["1.5vw", "0vw"]);
   const scale = useTransform(
     p,
-    [0, 0.13, 0.4, 0.68, 0.93],
-    [0.47, 0.56, 1, 1, 2.5],
+    [0, 0.28, 0.46, 0.68, 0.93],
+    [0.47, 0.47, 1, 1, 2.5],
   );
-  const workOpacity = useTransform(p, [0.31, 0.4, 0.68, 0.77], [0, 1, 1, 0]);
+  const workOpacity = useTransform(p, [0.33, 0.46, 0.68, 0.79], [0, 1, 1, 0]);
   const portal = useTransform(p, [0, 0.72, 0.87, 1], [0, 0, 1, 1]);
   const leave = useTransform(p, [0, 0.89, 1], [1, 1, 0]);
   const go = (step: number) =>
@@ -186,8 +252,13 @@ export function Studio({ tidy, cold }: { tidy: ReactNode; cold: ReactNode }) {
   useEffect(() => {
     function link() {
       const hash = location.hash;
-      if (hash === "#tidyrow-example" || hash === "#coldconnect-example") {
-        setIndex(hash === "#tidyrow-example" ? 2 : 1);
+      const projectIndex = projects.findIndex(
+        (project) =>
+          "#" + project.name.toLowerCase() === hash.replace(/-example$/, "") &&
+          hash !== "#landsafe",
+      );
+      if (projectIndex >= 0) {
+        setIndex(projectIndex);
         document.getElementById("work")?.scrollIntoView();
       }
     }
@@ -205,7 +276,19 @@ export function Studio({ tidy, cold }: { tidy: ReactNode; cold: ReactNode }) {
       <div id="work" />
       <div className="studio-stage" data-scene={scene}>
         <div className="studio-bridge" aria-hidden="true">
-          Before I built products, I learned to listen.
+          The map started with a problem I saw at LandSafe.
+        </div>
+        <div className="impact" inert={scene !== "impact"}>
+          <h2>The work, in numbers.</h2>
+          <div>
+            {impact.map(([figure, label, href]) => (
+              <a key={figure} href={href}>
+                <strong>{figure}</strong>
+                {label} ↗
+              </a>
+            ))}
+          </div>
+          <a href="#work">Explore the products ↓</a>
         </div>
         <motion.div
           className="studio-photo"
@@ -225,16 +308,20 @@ export function Studio({ tidy, cold }: { tidy: ReactNode; cold: ReactNode }) {
             <Clock />
           </div>
           <div className="studio-thesis">
+            <strong>Founder’s Office · Strategy &amp; Operations</strong>
             <p>
-              I like problems
-              <br />
-              without an
-              <br />
+              I like problems <br />
+              without an <br />
               <em>instruction manual.</em>
             </p>
+            <div className="studio-bio">
+              I co-founded LandSafe, coordinated vendors on a ₹152 crore project
+              and researched 15 constituencies. Now at Masters’ Union.
+            </div>
             <a href="#work">
               Explore my work <ArrowDown size={17} />
-            </a>
+            </a>{" "}
+            <a href="/resume.html">View résumé ↗</a>
           </div>
           <Pass />
         </motion.div>
@@ -276,15 +363,13 @@ export function Studio({ tidy, cold }: { tidy: ReactNode; cold: ReactNode }) {
                     go(dx < 0 ? 1 : -1);
                 }}
               >
-                {index === 0 ? (
+                {project.name === "LandSafe" && (
                   <LandComparison beat={1} phase={phase} />
-                ) : index === 1 ? (
-                  cold
-                ) : index === 2 ? (
-                  tidy
-                ) : (
-                  <StatsFilm active={active} />
                 )}
+                {project.name === "STATS" && <StatsFilm active={active} />}
+                {project.name === "SheetGPT" && <SheetExample />}
+                {project.name === "ColdConnect" && cold}
+                {project.name === "TidyRow" && tidy}
               </div>
               <motion.div
                 className="portal"
@@ -304,7 +389,9 @@ export function Studio({ tidy, cold }: { tidy: ReactNode; cold: ReactNode }) {
             <span>{project.category}</span>
           </div>
           <div className="work-brief">
-            <strong>0{index + 1} / 04</strong>
+            <strong>
+              0{index + 1} / 0{projects.length}
+            </strong>
             <p>{project.copy}</p>
             {project.link && (
               <a href={project.link}>
@@ -344,7 +431,7 @@ const photos = [
   [
     "plant-poster.webp",
     "On the shop floor",
-    "I tested machining parameters using Taguchi analysis. Each cutting tool went from 20 components per cycle to 25.",
+    "At Tata Sikorsky, testing new machining settings took us from 20 components per tool to 25.",
   ],
 ];
 export function FieldNotes() {

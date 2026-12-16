@@ -298,6 +298,38 @@ const books = [
     lend: "Someone standing at the edge of an unfamiliar beginning.",
   },
 ];
+const principles = [
+  ["Start in the field", "I compared what I heard across 15 constituencies with booth-level data before recommending where to focus.", "political-analysis"],
+  ["Find the bottleneck", "Reviewing spend on 60 cutting tools narrowed my experiments to seven end mills.", "tata"],
+  ["Make ownership visible", "At the plant, every outstanding action had an owner we could check in with the next morning.", "ethanol"],
+  ["Make the process repeatable", "At LandSafe, we used the same 30+ checks to review legal, spatial and on-site evidence.", "landsafe"],
+  ["Build the missing tool", "I built SheetGPT to let people describe CSV cleanup in everyday language.", "sheetgpt"],
+  ["Stay close to the customer", "Selling and delivering LandSafe’s first ₹4 lakh of work showed me which questions a buyer needed the report to answer.", "landsafe"],
+];
+
+function Approach() {
+  return <section className="approach section-pad">
+    <h2>How I approach an unfamiliar problem.</h2>
+    <div>{principles.map(([title,example,anchor])=><details key={title}>
+      <summary>{title}</summary><p>{example}</p>
+      <a href={"#"+anchor}>Explore the work ↗</a>
+    </details>)}</div>
+  </section>
+}
+
+function Achievements() {
+  return <section className="honours section-pad">
+    <h2>Beyond the job description.</h2>
+    <ul>
+      <li><b>1st of 10 teams</b>Our jewellery pricing strategy won Fashion Boardroom. We shared a ₹15,000 prize.</li>
+      <li><b>Startup Weekend winner</b>I won the entrepreneurship challenge at Masters’ Union and received ₹5,000.</li>
+      <li><b>3rd of 150 students</b>I earned a bronze medal in my first year of mechanical engineering at Vasavi.</li>
+      <li><b>1,000+ attendees</b>I coordinated more than 50 volunteers to run a technical festival.</li>
+      <li><b>Four years as class representative</b>I represented 120+ engineering students and brought department issues to faculty.</li>
+    </ul>
+  </section>
+}
+
 function About() {
   const [book, setBook] = useState(0);
   return (
@@ -320,13 +352,13 @@ function About() {
         <div>
           <p className="section-kicker">THE PERSON BEHIND THE WORK</p>
           <h2>
-            Curiosity has been
-            <br />
-            the common thread.
+            I’ve taken a slightly unusual route.
           </h2>
           <p>
             {portfolio.me.bio60}
           </p>
+          <p>I like figuring out where work gets stuck. Some days that means getting a lawyer and a surveyor to look at the same map. Other days it means opening my laptop and writing software.</p>
+          <p>I’m pursuing the PGP in Technology &amp; Business Management at Masters’ Union in Gurugram. Away from my desk, you’ll find me playing badminton or table tennis.</p>
           <a href={`mailto:${portfolio.contact.email}`} className="underlined-link">
             Email Harith <ArrowUpRight size={17} />
           </a>
@@ -377,33 +409,23 @@ function Contact() {
       <div className="contact-main">
         <p>THE NEXT CONVERSATION</p>
         <h2>
-          Something messy.
-          <br />
-          Something <span>worth solving.</span>
+          What would you take off your plate <span>if you had one more person you could trust?</span>
         </h2>
         <p className="contact-description">
-          I’m open to Founder’s Office, Chief of Staff, Strategy, and Special
-          Projects conversations.
+          I’m looking for a Founder’s Office or Strategy &amp; Operations role where I can work directly with a founder, lead cross-functional projects and build the systems a growing team needs.
         </p>
         <a className="premium-button light" href={`mailto:${portfolio.contact.email}`}>
-          Email Harith <ArrowUpRight size={18} />
+          Let’s talk <ArrowUpRight size={18} />
         </a>
-        <a className="contact-address" href={`mailto:${portfolio.contact.email}`}>
-          {portfolio.contact.email}
-        </a>
+        <a className="contact-address" href={portfolio.contact.resume_url} download="Harith-Bairagoni.pdf">Download résumé ↓</a>
+        <a className="contact-address" href={portfolio.contact.linkedin}>LinkedIn ↗</a>
       </div>
       <div className="footer-line">
         <span>
           Harith Bairagoni <small>© 2026</small>
         </span>
         <div>
-          <a
-            href="https://www.linkedin.com/in/harith-bairagoni-5a100b210/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn <ArrowUpRight size={14} />
-          </a>
+          <a href={`mailto:${portfolio.contact.email}`}>Email Harith <ArrowUpRight size={14} /></a>
           <a
             href="https://github.com/harithbairagoni"
             target="_blank"
@@ -573,7 +595,9 @@ export default function PremiumPortfolio() {
       <main id="main">
         <Studio tidy={<TidyExample />} cold={<ColdExample />} />
         <ExperienceStories />
+        <Approach />
         <About />
+        <Achievements />
         <Contact />
       </main>
     </div>

@@ -2,13 +2,13 @@
   "version": 1,
   "me": {
     "name": "Harith Bairagoni",
-    "target_role": "Founder’s Office / Chief of Staff",
+    "target_role": "Founder’s Office / Strategy & Operations",
     "domain": "Startups, preferably Series A or Series B; valuation is a consideration.",
     "target_companies": [],
     "line": "I like being thrown into problems without an instruction manual.",
-    "bio60": "From mechanical engineering and plant operations to field research and building products, I like making sense of unfamiliar problems. I co-founded LandSafe and built TidyRow and ColdConnect to simplify spreadsheet cleanup and managing professional connections. I’m looking to bring that approach to a Founder’s Office or Chief of Staff role at a startup.",
+    "bio60": "I studied mechanical engineering, started my career in political consulting, then helped coordinate construction of an ethanol facility. When I co-founded LandSafe, I had to find customers and make sure we could deliver what I’d sold.",
     "unusual": "",
-    "location": "",
+    "location": "Gurugram, India",
     "buckets": [
       "Products",
       "Operations",
@@ -37,7 +37,7 @@
       "company": "VIVEK BIO PRODUCTS PVT.LTD",
       "role": "Assistant Project Manager",
       "start": "Jul 2024",
-      "end": "Jul 2025",
+      "end": "Aug 2025",
       "team_line": "Engineering, procurement, and contractor workstreams for a ₹152 Cr ethanol facility.",
       "shots": [
         "public/experience/ethanol-foundations-1664.webp",
@@ -173,7 +173,7 @@
       "did": "Optimized machining parameters using Taguchi Analysis and executed validation trials.",
       "role": "Project Intern",
       "team_size": null,
-      "number": "Improved cutting-tool life by 30%; reduced manufacturing expenditure by ₹21.8 lakh; increased output from 20 to 25 components per tool cycle.",
+      "number": "Improved cutting-tool life by 30%; increased output from 20 to 25 components per tool cycle.",
       "approx": false,
       "proof_url": "",
       "tags": [
@@ -306,7 +306,7 @@
     },
     {
       "what": "AIESEC in Hyderabad",
-      "detail": "International exchange operations and applicant acquisition, Aug 2024–Sep 2024",
+      "detail": "International exchange operations and applicant acquisition, Feb 2022–Jul 2022",
       "link": "",
       "photos": []
     }
@@ -317,8 +317,8 @@
   },
   "contact": {
     "email": "harith.bairagoni2027@mastersunion.org",
-    "linkedin": "https://www.linkedin.com/in/harith-bairagoni-5a100b210/",
-    "resume_url": "public/resume/harith-focos-original.pdf",
+    "linkedin": "https://www.linkedin.com/in/harithbairagoni",
+    "resume_url": "/resume/harith-focos-original.pdf",
     "calendar_url": ""
   }
 }

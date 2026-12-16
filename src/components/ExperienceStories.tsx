@@ -310,29 +310,80 @@ function Detail({ id, children }: { id: string; children: ReactNode }) {
 }
 
 function Metrics({ items }: { items: [string,string][] }) {
-  return <><dl className="experience-metrics">{items.map(([value,label])=><div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl><p className="metric-source">Aggregate results as reported in my résumé, separate from these illustrative workflows.</p></>;
+  return <dl className="experience-metrics">{items.map(([value,label])=><div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl>;
 }
 
 export default function ExperienceStories() {
   const [nomination, setNomination] = useState(false);
+  const reduced = useReducedMotion();
   return <section id="experience" className="experience-section visual-experience">
-    <div className="experience-preface section-pad"><p>Experience</p><h2>From political research<br /><span>to co-founding LandSafe.</span></h2><span>I started by briefing elected leaders in Telangana. Then I coordinated vendors building an ethanol plant. Today I lead property verification at LandSafe.</span></div>
-    <article className="visual-chapter political-chapter" id="political-analysis">
-      <ChapterHeading frame="rastra-sources"><div><span className="experience-company">Rajneethi Strategies (RASTRA)</span><h3>From field notes<br /><em>to a briefing.</em></h3></div><div className="experience-role"><strong>Political Analyst</strong><span>Jun 2023 – Jul 2024</span><p>I turned research from 15 constituencies into briefing notes for ministers and members of the Legislative Council.</p></div></ChapterHeading>
-      <Sequence kind="research" overrideBeats={nomination ? nominationBeats : undefined} filter={<div className="research-picker" aria-label="Choose a political work sample"><button aria-pressed={!nomination} onClick={()=>setNomination(false)}>Research &amp; briefing</button><button aria-pressed={nomination} onClick={()=>setNomination(true)}>Nomination portfolio</button></div>} render={beat=><ResearchGraphic beat={beat} nomination={nomination}/>} />
-      <Detail id="political-deliverable"><div className="detail-columns"><div><h4>Research, prioritize, brief</h4><p>I synthesized intelligence from 15 constituencies during the Telangana Assembly Elections 2023. My work included booth-level analysis, community partnerships, policy research and executive briefing notes for ministers and MLCs.</p><p>Briefing notes supported debate preparation, media messaging and campaign narratives. No electoral outcome is attributed to this work.</p></div><div><h4>Preparing a nomination portfolio</h4><p>I prepared the MLC portfolio sent to the Legislative Council for formal nomination and approval proceedings. I organized profile material, life-event documentation and supporting records into a structured submission.</p><p>My contribution was preparing the document. The subject’s achievements belong to the subject. The animation does not claim nomination approval.</p></div></div><p>Recreated process summaries. Names, personal histories, original pages, voter data and internal campaign material remain private.</p><a className="map-credit" href="/brand/experience-credits.txt" target="_blank" rel="noreferrer">Map: Arjunaraoc / Wikimedia Commons, adapted under CC BY-SA 4.0. Asset credits <ArrowRight size={14}/></a></Detail>
+    <div className="experience-preface section-pad"><p>Operating experience</p>
+      <h2>From the first sale<br /><span>to the final report.</span></h2>
+      <span>At LandSafe I owned both ends of the customer relationship. Here’s what it took to deliver on the promise we sold.</span>
+      <nav aria-label="Jump to experience">
+        <a href="#landsafe">LandSafe</a><a href="#ethanol">Vivek Bio</a>
+        <a href="#political-analysis">RASTRA</a><a href="#tata">Tata Sikorsky</a>
+      </nav>
+    </div>
+    <article className="visual-chapter landsafe-chapter" id="landsafe">
+      <ChapterHeading frame="landsafe-survey">
+        <div><img className="landsafe-wordmark" src="/brand/landsafe-logo.webp" alt="LandSafe" width="336" height="192" />
+          <h3>What if the deed and the survey <em>disagree?</em></h3></div>
+        <div className="experience-role"><strong>Co-Founder &amp; Director of Operations</strong><span>Aug 2025 – Present</span>
+          <p>Buyers had to reconcile legal records, maps and physical boundaries. I found our first customers and brought lawyers, GIS analysts and surveyors into one review process. We generated ₹4 lakh in early revenue and cut turnaround time by 40%.</p>
+        </div>
+      </ChapterHeading>
+      <Metrics items={[["₹4 lakh","early revenue"],["40%","less time per verification"],["₹10 Cr+","property value assessed"],["20+","properties verified"]]} />
+      <Sequence kind="land" render={beat=><LandGraphic beat={beat}/>} />
+      <Detail id="landsafe-deliverable">
+        <div className="detail-columns">
+          <div><h4>What I owned</h4><p>I handled customer acquisition, sales and delivery. I also expanded our network of legal and surveying partners across Telangana so we could bring in the right specialist for each property.</p></div>
+          <div><h4>What buyers received</h4><p>We assessed each property against a framework of 30+ legal, geospatial and field checks. The report showed where the evidence agreed and which questions still needed specialist review.</p><p>{samples.land.note}</p></div>
+        </div>
+        <div className="service-path"><span>Enquiry</span><ArrowRight/><span>Records</span><ArrowRight/><span>Site and GIS checks</span><ArrowRight/><span>Risk report</span></div>
+      </Detail>
     </article>
     <ChapterBridge kind="ethanol" />
     <article className="visual-chapter ethanol-chapter" id="ethanol">
-      <ChapterHeading frame="ethanol-foundations"><div><span className="experience-company">Vivek Bio Products</span><h3>Building an<br /><em>ethanol plant.</em></h3></div><div className="experience-role"><strong>Assistant Project Manager</strong><span>Jul 2024 – Jul 2025</span><p>I coordinated 20+ vendors across civil works and equipment installation at a ₹152 crore ethanol facility.</p></div></ChapterHeading>
+      <ChapterHeading frame="ethanol-foundations">
+        <div><span className="experience-company">Vivek Bio Products</span><h3>Keeping a ₹152 crore project <em>moving.</em></h3></div>
+        <div className="experience-role"><strong>Assistant Project Manager</strong><span>Jul 2024 – Aug 2025</span>
+          <p>Equipment deliveries had to match site readiness. I coordinated 20+ vendors, tracked outstanding work on a KPI dashboard and reviewed each action with its owner daily. We maintained over 95% schedule adherence.</p>
+        </div>
+      </ChapterHeading>
+      <Metrics items={[[">95%","schedule adherence"],["30%","fewer bottlenecks"],["25%","higher team productivity"],["20%","improvement in commissioning readiness"]]} />
       <Sequence kind="ethanol" render={(beat, phase, still) => <PlantGraphic beat={beat} phase={phase} still={still} />} />
-      <Detail id="ethanol-deliverable"><Metrics items={[["₹152 Cr","ethanol facility"],["20+","vendors coordinated"],["95%+","schedule adherence"]]} /><div className="detail-columns"><div><h4>Project coordination</h4><p>I worked across site readiness, installation sequencing, vendor coordination and clearance requirements, keeping dependencies and handoffs visible.</p></div><div><h4>Commissioning readiness</h4><p>My résumé reports a 20% improvement in commissioning readiness, a 30% reduction in bottlenecks and a 25% productivity improvement. The animation explains the kind of coordination involved; it does not simulate those results.</p></div></div></Detail>
+      <Detail id="ethanol-deliverable"><div className="detail-columns">
+        <div><h4>Who was waiting on whom?</h4><p>I tracked critical deliveries alongside civil work and installation milestones. Daily reviews gave the team a specific person to follow up with for each outstanding task.</p></div>
+        <div><h4>Preparing for commissioning</h4><p>I checked equipment status and helped draft standard operating procedures so the team could identify what still needed attention before commissioning.</p></div>
+      </div></Detail>
     </article>
     <ChapterBridge kind="land" />
-    <article className="visual-chapter landsafe-chapter" id="landsafe">
-      <ChapterHeading frame="landsafe-survey"><div><img className="landsafe-wordmark" src="/brand/landsafe-logo.webp" alt="LandSafe" width="336" height="192" /><h3>Where two boundaries<br /><em>disagree.</em></h3></div><div className="experience-role"><strong>Director of Operations &amp; Co-Founder</strong><span>Aug 2025–present</span><p>I brought field surveys, GIS and legal reviews together, cutting verification turnaround by 40%.</p></div></ChapterHeading>
-      <Sequence kind="land" render={beat=><LandGraphic beat={beat}/>} />
-      <Detail id="landsafe-deliverable"><Metrics items={[["40%","shorter verification turnaround"],["₹4 lakh","early-stage revenue"],["20+","properties verified"]]} /><div className="detail-columns"><div><h4>Connect the verification work</h4><p>I created a 30+ parameter property-risk framework, designed a property health report drawing on 74 years of legal precedents, and grew legal and surveying partnerships across Telangana.</p><p>{samples.land.method}</p></div><div><h4>A report with next actions</h4><p>{samples.land.deliverable}</p><p>{samples.land.note}</p></div></div><div className="service-path"><span>Enquiry</span><ArrowRight/><span>Scope</span><ArrowRight/><span>Coordinate specialists</span><ArrowRight/><span>Deliver report</span></div><p>I also led customer acquisition, sales and service delivery. Specialist legal and field checks remained distinct responsibilities.</p></Detail>
+    <article className="visual-chapter political-chapter" id="political-analysis">
+      <ChapterHeading frame="rastra-sources">
+        <div><span className="experience-company">RASTRA Rajaneethi Strategies</span><h3>Where should a campaign <em>focus?</em></h3></div>
+        <div className="experience-role"><strong>Political Analyst</strong><span>Jun 2023 – Jul 2024</span>
+          <p>During the 2023 Telangana Assembly elections, I combined field research from 15 constituencies with booth-level voter data. Campaign leadership used the analysis to decide where to allocate resources.</p>
+        </div>
+      </ChapterHeading>
+      <Sequence kind="research" overrideBeats={nomination ? nominationBeats : undefined} filter={<div className="research-picker" aria-label="Choose a political work sample"><button aria-pressed={!nomination} onClick={()=>setNomination(false)}>Research &amp; briefing</button><button aria-pressed={nomination} onClick={()=>setNomination(true)}>Nomination portfolio</button></div>} render={beat=><ResearchGraphic beat={beat} nomination={nomination}/>} />
+      <Detail id="political-deliverable"><div className="detail-columns">
+        <div><h4>Briefing senior leaders</h4><p>I prepared policy and political briefs for ministers and legislators ahead of debates. After the election I led voter feedback analysis and prepared performance reports for the party president.</p></div>
+        <div><h4>Legislative Council nomination</h4><p>I organised candidate documents and supporting records into a nomination dossier for the Telangana Legislative Council.</p></div>
+      </div><p>The examples use recreated materials to protect private records.</p><a className="map-credit" href="/brand/experience-credits.txt" target="_blank" rel="noreferrer">Map by Arjunaraoc, Wikimedia Commons · Adapted under CC BY-SA 4.0 <ArrowRight size={14}/></a></Detail>
+    </article>
+    <article className="visual-chapter tooling" id="tata">
+      <div><span className="experience-company">Tata Sikorsky Aerospace · Manufacturing Engineering</span>
+        <h3>Five more components <em>per tool.</em></h3>
+        <div className="experience-role"><strong>Project Intern</strong><span>Feb – Apr 2023</span>
+          <p>I reviewed spending across 60 cutting tools and shortlisted seven end mills. I used Taguchi analysis to select machining settings and tested them in trials. Tool life improved by 30% and output rose by 25%.</p>
+        </div>
+      </div>
+      <figure><figcaption>Components per cutting tool</figcaption>
+        {[20,25].map(count=><div key={count}><span>{count===20?"Before":"After"} · {count}</span>
+          <div className="tool-count" aria-hidden="true">{Array.from({length:count},(_,i)=><motion.i key={i} initial={reduced ? false : {opacity:0}} whileInView={{opacity:1}} viewport={{once:true}} transition={{delay:reduced ? 0 : i*.022}}/>)}</div>
+        </div>)}
+      </figure>
     </article>
   </section>;
 }
