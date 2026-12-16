@@ -49,7 +49,8 @@ body {
     linear-gradient(122deg, #e4ece1 15%, #c9ddcf 78%, #e6eee4);
 }
 .studio {
-  height: 370svh;
+  /* Give the pinned story more scroll room so each transition feels deliberate. */
+  height: 500svh;
   position: relative;
   scroll-margin: 0;
 }
